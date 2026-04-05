@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Next — Peter Smart</title>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --accent: #c8b89a;
+      --mid: #3a3a3a;
+      --light: #8a8a8a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Georgia', serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--light);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      margin: 0 auto;
+      opacity: 0.4;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-headline {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--light);
+      max-width: 620px;
+      line-height: 1.85;
+    }
+
+    .section-body p + p {
+      margin-top: 1.2rem;
+    }
+
+    /* BELIEF */
+    .belief {
+      background: var(--mid);
+      border-left: 3px solid var(--accent);
+      padding: 2rem 2.5rem;
+      margin: 3rem 0;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--white);
+    }
+
+    /* PILLARS */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pillar {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+    }
+
+    .pillar-number {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    .pillar-body {
+      font-size: 0.9rem;
+      color: var(--light);
+      line-height: 1.7;
+    }
+
+    /* CASE STUDY */
+    .case-study {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 3rem;
+      margin-top: 3rem;
+    }
+
+    .case-tag {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .case-headline {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .case-body {
+      font-size: 0.95rem;
+      color: var(--light);
+      line-height: 1.8;
+    }
+
+    .case-result {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .credentials {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .credentials li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.85rem;
+      color: var(--light);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      letter-spacing: 0.02em;
+    }
+
+    .credentials li:before {
+      content: '—';
+      color: var(--accent);
+      margin-right: 0.75rem;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      text-align: center;
+      padding: 8rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-section .section-headline {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .contact-section .section-body {
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .contact-email {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover {
+      opacity: 0.7;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .case-study { padding: 2rem 1.5rem; }
+      .belief { padding: 1.5rem; }
+      .contact-section { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">The Next</a>
+    <ul class="nav-links">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Transformation Accelerator</p>
+    <h1 class="hero-headline">
+      The future is waiting.<br>
+      <em>Coherence</em> is what gets<br>
+      you there.
+    </h1>
+    <p class="hero-sub">
+      You feel the urgency. Your industry is changing faster than your organization can move. The problem isn't your strategy or your technology. It's coherence.
+    </p>
+    <a href="#contact" class="hero-cta">Start the conversation</a>
+  </div>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <p class="section-eyebrow">The Belief</p>
+    <h2 class="section-headline">Organizations don't fail to transform because they lack resources. They fail because they lack coherence.</h2>
+
+    <blockquote class="belief">
+      "AI isn't your greatest cost right now. Your lack of coherence is — disconnected teams working towards unclear goals, with no shared frame for how to move forward."
+    </blockquote>
+
+    <div class="section-body">
+      <p>We are living through a decade of unprecedented change. Industries that appeared untouchable are being remade. The organizations that will lead are not the ones with the most technology or the biggest budgets.</p>
+      <p>They are the ones that achieve clarity, alignment, and momentum — together, first. That is what The Next delivers.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <p class="pillar-number">01</p>
+        <h3 class="pillar-title">Foresight</h3>
+        <p class="pillar-body">Define the transformative future available to you. Not a forecast. A new frame for the value you can create in a world that's leaving your current model behind.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-number">02</p>
+        <h3 class="pillar-title">Alignment</h3>
+        <p class="pillar-body">Move your entire organization toward that future. Strategy without alignment is a document. We create the coherence that makes transformation possible.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-number">03</p>
+        <h3 class="pillar-title">Acceleration</h3>
+        <p class="pillar-body">Build the innovation engine that delivers. Validated concepts, rapid prototyping, and in-market impact — not plans, but proof.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-eyebrow">Proof of Concept</p>
+    <h2 class="section-headline">What this looks like in practice.</h2>
+
+    <div class="case-study">
+      <p class="case-tag">Case Study · Media &amp; Entertainment</p>
+      <h3 class="case-headline">Redefining entertainment for a streaming world</h3>
+      <p class="case-body">
+        A leading media group faced existential pressure: algorithmic feeds pulling audiences away from premium content, competitors accelerating with new technology, and the very definition of entertainment being commoditized. Their strategy was a collection of features copied from competitors. Their organization was not aligned to their president's vision.
+      </p>
+      <p class="case-body" style="margin-top:1rem;">
+        We diagnosed the real problem, reframed the future around a bold new thesis — <em>participatory entertainment</em>, where audiences don't just watch but directly shape what they experience — and achieved cross-enterprise organizational alignment around it. A cross-functional working group developed transformative concepts, validated them directly with audiences, and proved their potential for impact across multiple key business indicators.
+      </p>
+      <p class="case-result">
+        From paralyzed to pioneering. From the fifth streaming service to the first in a new category.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-eyebrow">Peter Smart</p>
+    <h2 class="section-headline">Built for this moment.</h2>
+
+    <div class="about-grid">
+      <div class="section-body">
+        <p>Peter Smart has spent twelve years building one of the world's leading digital product agencies, working at the intersection of human experience and emerging technology for the organizations that define their industries.</p>
+        <p style="margin-top:1.2rem;">He coined the term "generative interfaces" and has been recognized as a leading authority in intelligent experiences. He has presented to C-suites, boards, and stage audiences on the future of technology and human experience.</p>
+        <p style="margin-top:1.2rem;">The Next is his next chapter — taking the methodology he has developed and refined over a decade and applying it at scale to the most urgent transformation challenge of our time.</p>
+      </div>
+      <div>
+        <ul class="credentials">
+          <li>MIT EmTech Speaker</li>
+          <li>Apple — Future of Retail</li>
+          <li>Amazon — Experience Strategy</li>
+          <li>Microsoft — Intelligent Experiences</li>
+          <li>Nike — Digital Product</li>
+          <li>NBCUniversal — Transformation Accelerator</li>
+          <li>Coined "Generative Interfaces"</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contact">
+    <h2 class="section-headline">Ready to move?</h2>
+    <p class="section-body">
+      If you feel the urgency but don't know how to channel it into coherent action, this is the conversation to start.
+    </p>
+    <a href="mailto:peter@the-next.com" class="contact-email">peter@the-next.com</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 The Next · Peter Smart</p>
+  </footer>
+
+</body>
+</html>
