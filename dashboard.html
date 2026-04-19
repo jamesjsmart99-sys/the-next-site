@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Next — Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#f0f0f0;font-family:'Helvetica Neue',sans-serif;min-height:100vh}
+.lock{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.lock-box{background:#111;border:1px solid #222;padding:3rem;width:100%;max-width:360px;text-align:center}
+.lock-box h1{font-size:1.1rem;letter-spacing:0.15em;text-transform:uppercase;color:#c8b89a;margin-bottom:2rem;font-weight:300}
+.lock-box input{width:100%;background:#0a0a0a;border:1px solid #333;color:#f0f0f0;padding:0.9rem 1rem;font-size:1rem;margin-bottom:1rem;outline:none}
+.lock-box input:focus{border-color:#c8b89a}
+.lock-box button{width:100%;background:#c8b89a;color:#0a0a0a;border:none;padding:0.9rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-weight:500}
+.lock-box button:hover{background:#b8a88a}
+.error{color:#e05555;font-size:0.8rem;margin-top:0.5rem}
+.app{display:none;min-height:100vh}
+nav{background:#111;border-bottom:1px solid #1a1a1a;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.nav-title{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:#c8b89a}
+.nav-date{font-size:0.75rem;color:#555}
+.container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+.section{margin-bottom:2.5rem}
+.section-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#c8b89a;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid #1a1a1a}
+.card{background:#111;border:1px solid #1a1a1a;padding:1.25rem;margin-bottom:0.75rem;cursor:pointer}
+.card:hover{border-color:#333}
+.card-title{font-size:0.9rem;color:#f0f0f0;margin-bottom:0.3rem}
+.card-meta{font-size:0.75rem;color:#555}
+.card-body{font-size:0.85rem;color:#888;line-height:1.6;margin-top:0.75rem;display:none}
+.card.open .card-body{display:block}
+.card-arrow{float:right;color:#555;transition:transform 0.2s}
+.card.open .card-arrow{transform:rotate(90deg)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem}
+.stat{background:#111;border:1px solid #1a1a1a;padding:1rem}
+.stat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:#555;margin-bottom:0.4rem}
+.stat-value{font-size:1.3rem;color:#c8b89a}
+.badge{display:inline-block;font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:2px;text-transform:uppercase;letter-spacing:0.1em}
+.badge-active{background:#1a3a1a;color:#4caf50}
+.badge-pending{background:#3a2a0a;color:#ff9800}
+.badge-critical{background:#3a0a0a;color:#e05555}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div class="lock-box">
+    <h1>The Next</h1>
+    <input type="password" id="pwd" placeholder="Password" onkeydown="if(event.key==='Enter')unlock()">
+    <button onclick="unlock()">Enter</button>
+    <div class="error" id="err"></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <nav>
+    <span class="nav-title">The Next — Dashboard</span>
+    <span class="nav-date" id="nav-date"></span>
+  </nav>
+  <div class="container">
+
+    <div class="section">
+      <div class="section-title">Status</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-label">Target ARR</div><div class="stat-value">$100M</div></div>
+        <div class="stat"><div class="stat-label">Year One Goal</div><div class="stat-value">$10M</div></div>
+        <div class="stat"><div class="stat-label">Exit Target</div><div class="stat-value">End 2026</div></div>
+        <div class="stat"><div class="stat-label">NBC Status</div><div class="stat-value" style="font-size:0.9rem"><span class="badge badge-active">Phase 2 Done</span></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Critical Path</div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Name &amp; codify the methodology <span class="badge badge-critical">Critical</span></div>
+        <div class="card-meta">The unlock for everything else</div>
+        <div class="card-body">The methodology is practiced but unnamed. Before training, licensing, or scaling, it needs a name and documented phases. Think design thinking — memorable, teachable, ownable. Peter has done this before with Thing Beyond Process at FANTASY. This is the first real deliverable.</div>
+      </div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Close NBC Phase 3 <span class="badge badge-pending">Pending</span></div>
+        <div class="card-meta">Highest probability revenue — $1.5M+</div>
+        <div class="card-body">Phase 3 = prioritization of concepts, feature definition, rapid prototyping. Active friction with NBC product team who want to own intake. Peter's pitch: full year engagement to run 3 IPs simultaneously as an innovation engine. Donna Langley and Matt Strauss are the decision makers.</div>
+      </div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Identify the two validating execs <span class="badge badge-pending">Pending</span></div>
+        <div class="card-meta">May be first clients for The Next</div>
+        <div class="card-body">Two senior executives validated The Next unpromptedly. Their names and what specifically they responded to are unknown. These are warm leads and potentially the first two clients outside NBC.</div>
+      </div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Build pipeline in 2026 <span class="badge badge-active">In Progress</span></div>
+        <div class="card-meta">While still at FANTASY</div>
+        <div class="card-body">Start taking clients under Peter Smart name before exiting FANTASY. Use existing C-suite network: Apple, Amazon, Microsoft, Nike contacts. MIT EmTech network. Target 3-5 CEO-level conversations per month. Close rate target: 1 in 5.</div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <div class="section-title">Business Case Summary</div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Revenue model</div>
+        <div class="card-meta">Four tiers, ARR at the core</div>
+        <div class="card-body">Tier 1: Full transformation engagement → retained innovation engine ($2-5M/year). Tier 2: Methodology training + certification ($25-100K/cohort). Tier 3: Practitioner support subscriptions ($10-25K/year). Tier 4: AI-assisted platform (future, TBD). The retainer is not the entry point — it's earned through phased engagements that build trust.</div>
+      </div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">Path to $100M</div>
+        <div class="card-meta">4-5 years from launch</div>
+        <div class="card-body">Year 1: 3-5 clients, $8-12M. Year 2: 8-12 clients, $20-30M. Year 3: 18-22 clients, $50-65M. Year 4-5: 33+ clients, $100M+. Requires ~10 senior practitioners, training pipeline operational before client 10, sales motion that doesn't require Peter to close every deal.</div>
+      </div>
+
+      <div class="card" onclick="toggle(this)">
+        <span class="card-arrow">›</span>
+        <div class="card-title">The bottleneck problem</div>
+        <div class="card-meta">The hardest part of the build</div>
+        <div class="card-body">Peter is currently the methodology, relationships, credibility, and delivery. Required state: Peter is figurehead and BD anchor, delivery runs through trained practitioners. Three-leader model: Head of Foresight, Head of Vision, Head of Execution. First hire should be Head of Execution.</div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <div class="section-title">The Belief</div>
+      <div style="background:#111;border-left:3px solid #c8b89a;padding:1.25rem;font-size:0.95rem;line-height:1.7;color:#aaa;font-style:italic">
+        "AI isn't your greatest cost right now. Your lack of coherence is — disconnected teams working towards unclear goals, with no shared frame for how to move forward."
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Open Questions</div>
+      <div class="card"><div class="card-title">What is the methodology named?</div><div class="card-meta">Nothing else scales without this</div></div>
+      <div class="card"><div class="card-title">Who are the two validating execs?</div><div class="card-meta">Warm leads, possibly first clients</div></div>
+      <div class="card"><div class="card-title">What is Peter's financial runway post-exit?</div><div class="card-meta">Determines how long to build before needing revenue</div></div>
+      <div class="card"><div class="card-title">Does Peter own Thing Beyond Process?</div><div class="card-meta">Legal question before any public methodology launch</div></div>
+      <div class="card"><div class="card-title">Who is the first hire?</div><div class="card-meta">Head of Execution is the hypothesis</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function unlock(){
+  var p=document.getElementById('pwd').value;
+  if(p==='thenext2026'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('app').style.display='block';
+    document.getElementById('nav-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  } else {
+    document.getElementById('err').textContent='Incorrect password';
+  }
+}
+function toggle(el){el.classList.toggle('open')}
+</script>
+</body>
+</html>
